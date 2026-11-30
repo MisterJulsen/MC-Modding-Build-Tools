@@ -54,7 +54,7 @@ variables below.
 | `minecraft_version` | `1.20.1` | Minecraft version the project compiles against |
 | `minecraft_versions` | `1.20,1.20.1` | optional: every version the jars run on (the compile version is always added); more than one makes `{mc}` a range like `1.20-1.20.1` |
 | `mod_version` | `3.1.0-beta.2` | strict SemVer, nothing else (`3.1.0`, `3.1.0-beta`, `3.1.0-beta.2`) |
-| `mod_variant` | `C6` | optional label for players, e.g. a Create 6 build; only in file names, tags, Maven ids and titles, never in the version the loaders see |
+| `mod_variant` | `C6` | optional label for players, e.g. a Create 6 build; only in file names, tags, Maven versions and titles, never in the version the loaders see |
 | `enabled_platforms` | `fabric,forge` | active loaders; missing subprojects are skipped with a warning |
 | `<module>_loaders` | `forge_loaders=forge,neoforge` | optional: loaders the module's jar is published for, default the module name |
 
@@ -91,7 +91,8 @@ modBuildTools {
         commonModule      = "common"
         localRepoDir      = "${System.getProperty('user.home')}/.m2/mod-build-local"
         mavenGroup        = null    // else maven_group
-        artifactIdFormat  = '{modid}-{loader}-{mc}{variant}'
+        artifactIdFormat  = '{modid}-{loader}'
+        mavenVersionFormat = '{version}+mc{mc}{variant}{build}'
         sourcesJar        = true
         javadocJar        = true
         allowUnpublishedProjectDependencies = false
@@ -723,8 +724,9 @@ Pull requests get no forum post; they appear in the dev feed.
 The version field is plain SemVer: `MAJOR.MINOR.PATCH[-(alpha|beta|rc)[.N]]`.
 A bare stage sorts before the numbered ones: `1.2.3-beta < 1.2.3-beta.1 < 1.2.3`.
 Minecraft version, variant and loader live in the file name and the Maven
-`artifactId`, never in the version. Build metadata (`+build.57.a1b2c3d`) only
-exists in snapshots and pull request builds.
+coordinates (`mymod-forge:1.2.3+mc1.20.1`), never in the version the loaders
+see. Build metadata (`+build.57.a1b2c3d`) only exists in snapshots and pull
+request builds.
 
 | gradle.properties | jar | tag |
 |---|---|---|

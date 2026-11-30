@@ -249,6 +249,10 @@ class ModBuildTools implements Plugin<Project> {
         return expandNameFormat(ext.publish.artifactIdFormat, project, ext, loader)
     }
 
+    static String mavenVersion(Project project, ModBuildToolsExtension ext, String loader) {
+        return expandNameFormat(ext.publish.mavenVersionFormat, project, ext, loader)
+    }
+
     private static String expandNameFormat(String format, Project project,
                                            ModBuildToolsExtension ext, String loader) {
         def version = resolveVersion(project, ext)
@@ -466,8 +470,10 @@ class ModBuildTools implements Plugin<Project> {
                     if (!ModBuildTools.isPublishable(sub, ext)) return
 
                     def artifactId = mavenArtifactId(project, ext, sub.name)
+                    def publicationVersion = mavenVersion(project, ext, sub.name)
                     sub.publishing.publications.withType(MavenPublication).configureEach { pub ->
                         pub.artifactId = artifactId
+                        pub.version = publicationVersion
                     }
                 }
             }
@@ -667,7 +673,7 @@ publish.allowUnpublishedProjectDependencies = true.
         out << "\nMaven\n"
         def group = resolveMavenGroup(project, ext)
         modules.each { module ->
-            out << "  ${module.padRight(14)} ${group}:${mavenArtifactId(project, ext, module)}:${version}\n"
+            out << "  ${module.padRight(14)} ${group}:${mavenArtifactId(project, ext, module)}:${mavenVersion(project, ext, module)}\n"
         }
 
         if (!ext.dependencies.declared.isEmpty()) {
@@ -691,7 +697,6 @@ publish.allowUnpublishedProjectDependencies = true.
     }
 
     private static void printPublishInfo(Project project, ModBuildToolsExtension ext) {
-        def version = resolveVersion(project, ext)
         def group = resolveMavenGroup(project, ext)
         def target = resolveLocalRepoDir(project, ext)
         def publishableNames = publishableProjects(project, ext)*.name as Set
@@ -706,7 +711,7 @@ publish.allowUnpublishedProjectDependencies = true.
         out << "\nModules\n"
         project.subprojects.sort { it.name }.each { sub ->
             if (publishableNames.contains(sub.name)) {
-                out << "  ${sub.name.padRight(14)} ${group}:${mavenArtifactId(project, ext, sub.name)}:${version}\n"
+                out << "  ${sub.name.padRight(14)} ${group}:${mavenArtifactId(project, ext, sub.name)}:${mavenVersion(project, ext, sub.name)}\n"
             } else {
                 out << "  ${sub.name.padRight(14)} not published (publish.publishCommon = false)\n"
             }

@@ -49,7 +49,9 @@ class ModBuildToolsExtension {
 
         String mavenGroup = null
 
-        String artifactIdFormat = '{modid}-{loader}-{mc}{variant}'
+        String artifactIdFormat = '{modid}-{loader}'
+
+        String mavenVersionFormat = '{version}+mc{mc}{variant}{build}'
 
         boolean allowUnpublishedProjectDependencies = false
 
