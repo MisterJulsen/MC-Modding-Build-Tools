@@ -1,26 +1,36 @@
 name: Discord Dev Feed
 
+# Each trigger below is one kind of message; the texts are in
+# .github/discord/notify.py. Comment a trigger in to switch its message on.
 on:
-  push:
-    branches: ["**"]
   pull_request_target:
     types: [opened, reopened, closed, ready_for_review]
-  pull_request_review:
-    types: [submitted]
   release:
     types: [published]
-  watch:
-    types: [started]
-  fork:
-  workflow_run:
-    workflows:
-      - Build Test
-      - Snapshot Build
-      - Create Release
-      - Publish Release
-      - Auto Port
-      - Crowdin Sync
-    types: [completed]
+
+  # Commits pushed to these branches.
+  # push:
+  #   branches: [main, master, dev, "mc/*"]
+
+  # Approvals and change requests.
+  # pull_request_review:
+  #   types: [submitted]
+
+  # Stars and forks.
+  # watch:
+  #   types: [started]
+  # fork:
+
+  # Failed runs of these workflows (names as in their 'name:' line).
+  # workflow_run:
+  #   workflows:
+  #     - Build Test
+  #     - Snapshot Build
+  #     - Create Release
+  #     - Publish Release
+  #     - Auto Port
+  #     - Crowdin Sync
+  #   types: [completed]
 
 permissions:
   contents: read
@@ -30,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout the notification files
+      - name: Checkout the notification script
         uses: actions/checkout@v4
         with:
           sparse-checkout: .github/discord
@@ -49,4 +59,4 @@ jobs:
             echo "::error::.github/discord/notify.py is missing. Run './gradlew setupModScripts' and commit the result."
             exit 1
           fi
-          python3 .github/discord/notify.py run dev
+          python3 .github/discord/notify.py dev

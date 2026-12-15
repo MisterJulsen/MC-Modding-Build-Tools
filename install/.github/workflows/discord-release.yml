@@ -9,7 +9,7 @@ on:
         required: false
         default: ""
       ping:
-        description: "Ping (uses the 'ping' value of announcement.json)"
+        description: "Ping the DISCORD_PING_ROLE_ID role"
         type: boolean
         required: false
         default: true
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout the notification files
+      - name: Checkout the notification script
         uses: actions/checkout@v4
         with:
           sparse-checkout: .github/discord
@@ -131,7 +131,6 @@ jobs:
       - name: Post the announcement
         env:
           DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GITHUB_VARS_JSON: ${{ toJSON(vars) }}
           MBT_RELEASES: releases.json
           MBT_PING: ${{ inputs.ping }}
@@ -145,4 +144,4 @@ jobs:
             echo "::error::.github/discord/notify.py is missing. Run './gradlew setupModScripts' and commit the result."
             exit 1
           fi
-          python3 .github/discord/notify.py run release --event release_announcement --summary
+          python3 .github/discord/notify.py release
