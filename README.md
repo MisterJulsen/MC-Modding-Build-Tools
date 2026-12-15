@@ -289,6 +289,7 @@ Both are optional and do nothing at all while their webhook is missing. A webhoo
 | `DISCORD_PING_ROLE_ID` | variable | optional, the role the announcement pings. Role → right click → *Copy Role ID* (needs Developer Mode) |
 | `MOD_NAME` | variable | optional, name in the announcement title; default is the repository name |
 | `MOD_ICON_URL` | variable | optional, thumbnail of the announcement |
+| `WIKI_URL` | variable | optional, adds a *Wiki* button to the announcement |
 | `CURSEFORGE_SLUG` | variable | optional, makes the CurseForge button link to the pretty url instead of `curseforge.com/projects/<id>` |
 | `MODRINTH_SLUG` | variable | optional, same for Modrinth; `MODRINTH_ID` already works on its own |
 

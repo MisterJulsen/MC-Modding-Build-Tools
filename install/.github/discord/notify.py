@@ -47,6 +47,7 @@ COLORS = {
 EMOJI_CURSEFORGE = "<:curseforge:1221523392696684554>"
 EMOJI_MODRINTH = "<:modrinth:1221523414766981180>"
 EMOJI_GITHUB = "<:github:1187874357201088664>"
+EMOJI_WIKI = "📖"
 
 MAX_COMMITS = 10            # commits listed in one push message
 PR_BODY_LIMIT = 1200        # characters of a pull request or review text
@@ -60,6 +61,7 @@ CHANGELOG_LIMIT = 3400      # characters of the changelog in the announcement
 #   DISCORD_PING_ROLE_ID   role pinged by the announcement
 #   CURSEFORGE_SLUG / CURSEFORGE_ID / CURSEFORGE_URL   CurseForge button
 #   MODRINTH_SLUG / MODRINTH_ID / MODRINTH_URL         Modrinth button
+#   WIKI_URL               Wiki button
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -266,6 +268,7 @@ def announcement(releases):
             ("CurseForge", EMOJI_CURSEFORGE, curseforge_url()),
             ("Modrinth", EMOJI_MODRINTH, modrinth_url()),
             ("GitHub", EMOJI_GITHUB, newest["url"]),
+            ("Wiki", EMOJI_WIKI, var("WIKI_URL")),
         ],
         ping=ping,
     )
